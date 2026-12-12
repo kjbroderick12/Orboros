@@ -1,7 +1,10 @@
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
 from app.schemas.repository import RepositoryCreate, RepositoryResponse
 from app.services import repository_service
+from app.database.dependencies import get_db
 
 router = APIRouter(
     prefix="/repositories",
@@ -9,9 +12,9 @@ router = APIRouter(
 )
 
 @router.get("/", response_model=list[RepositoryResponse])
-def get_repositories():
-    return repository_service.get_repositories()
+def get_repositories(db: Session = Depends(get_db)):
+    return repository_service.get_repositories(db)
 
 @router.post("/", response_model=RepositoryResponse, status_code=201)
-def create_repository(repository: RepositoryCreate):
-    return repository_service.create_repository(repository)
+def create_repository(repository: RepositoryCreate, db: Session = Depends(get_db)):
+    return repository_service.create_repository(db, repository)

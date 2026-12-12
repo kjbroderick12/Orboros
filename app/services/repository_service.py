@@ -1,11 +1,27 @@
+from sqlalchemy.orm import Session
+
+from app.models.repository import Repository
 from app.schemas.repository import RepositoryCreate
 
-repositories = []
 
-def get_repositories():
-    return repositories
+def create_repository(db: Session, repository: RepositoryCreate):
+    try:
+        db_repository = Repository(
+            name=repository.name,
+            github_url=str(repository.github_url)
+        )
 
-def create_repository(repository: RepositoryCreate):
-    repository_data = repository.model_dump(mode="json")
-    repositories.append(repository_data)
-    return repository_data
+        db.add(db_repository)
+        db.commit()
+        db.refresh(db_repository)
+
+        return db_repository
+
+    except Exception:
+        db.rollback()
+        raise
+
+def get_repositories(db: Session):
+    return db.query(Repository).all()
+
+    
