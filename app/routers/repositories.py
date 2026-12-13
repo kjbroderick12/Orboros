@@ -15,6 +15,10 @@ router = APIRouter(
 def get_repositories(db: Session = Depends(get_db)):
     return repository_service.get_repositories(db)
 
+@router.get("/{repository_id}", response_model=RepositoryResponse)
+def get_repository(repository_id: int, db: Session = Depends(get_db)):
+    return repository_service.get_repository(db, repository_id)
+
 @router.post("/", response_model=RepositoryResponse, status_code=201)
 def create_repository(repository: RepositoryCreate, db: Session = Depends(get_db)):
     return repository_service.create_repository(db, repository)
