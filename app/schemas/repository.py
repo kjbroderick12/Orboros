@@ -9,3 +9,7 @@ class RepositoryResponse(BaseModel):
     
     name: str
     github_url: HttpUrl
+
+class RepositoryUpdate(BaseModel):
+    name: str
+    github_url: HttpUrl
