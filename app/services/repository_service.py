@@ -62,3 +62,19 @@ def update_repository(db: Session, repository_id: int, repository: RepositoryUpd
     except Exception:
         db.rollback()
         raise
+
+def delete_repository(db: Session, repository_id: int):
+    repository = db.get(Repository, repository_id)
+
+    if repository is None:
+        raise RepositoryNotFoundError(f"Repository {repository_id} was not found.")
+
+    try:
+        db.delete(repository)
+        db.commit()
+
+        return repository
+
+    except Exception:
+        db.rollback()
+        raise

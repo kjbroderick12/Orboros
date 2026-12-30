@@ -26,3 +26,7 @@ def create_repository(repository: RepositoryCreate, db: Session = Depends(get_db
 @router.put("/{repository_id}", response_model=RepositoryResponse, status_code=200)
 def update_repository(repository_id: int, repository: RepositoryUpdate, db: Session = Depends(get_db)):
     return repository_service.update_repository(db, repository_id, repository)
+
+@router.delete("/{repository_id}", response_model=RepositoryResponse, status_code=200)
+def delete_repository(repository_id: int, db: Session = Depends(get_db)):
+    return repository_service.delete_repository(db, repository_id)
